@@ -27,12 +27,12 @@ export default function WeeklyEntry() {
       {entry.images?.length > 0 && (
         <Reveal>
           <h2>Photos</h2>
-          <div style={{ width: '100%', height: 'clamp(300px, 42vw, 380px)', position: 'relative' }}>
+          <div className="week-carousel">
             <FlexCarousel
               items={entry.images}
               preset="liquid"
               intro="rise"
-              cardHeight={0.55}
+              cardHeight={0.7}
               gap={12}
               squeeze={0.2}
               focusOnClick

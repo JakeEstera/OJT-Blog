@@ -383,7 +383,7 @@ a:hover { color: #fff; }
 
 /* Weekly list: flat sections, no cards */
 .week-list { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
-.week-carousel { width: 100%; height: clamp(300px, 42vw, 380px); position: relative; }
+.week-carousel { width: 100%; height: clamp(340px, 50vw, 480px); position: relative; }
 .week-info { max-width: 640px; margin: 1.2rem auto 0; text-align: center; }
 .week-info .card-top { justify-content: center; }
 .week-info h2 { font-size: 1.5rem; margin: 0.8rem 0; }
@@ -436,7 +436,11 @@ a:hover { color: #fff; }
 /* ---------- Home: OJT picture wall ---------- */
 .gallery { margin-top: 3rem; }
 .gallery-summary { max-width: 640px; margin: 0 0 1rem; color: var(--muted); }
-.gallery-wall { height: clamp(380px, 52vw, 540px); border-radius: 20px; }
+/* Break out of the 1040px content column so the wall is wider than the text (capped at 1280px). */
+.gallery-wall { height: clamp(380px, 46vw, 620px); border-radius: 20px; --wall-w: min(calc(100vw - 2rem), 1280px); width: var(--wall-w); margin-left: calc(50% - var(--wall-w) / 2);
+  /* A little breathing room at the left/right edges: pictures ease out just before the corners. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%); }
 
 /* ---------- Home: My OJT tilted card ---------- */
 .ojt-section { margin-top: 3rem; }

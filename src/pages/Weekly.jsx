@@ -23,7 +23,7 @@ export default function Weekly() {
                   items={w.images}
                   preset="liquid"
                   intro="rise"
-                  cardHeight={0.55}
+                  cardHeight={0.7}
                   gap={12}
                   squeeze={0.2}
                   focusOnClick

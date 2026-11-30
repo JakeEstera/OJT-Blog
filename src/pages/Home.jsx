@@ -15,8 +15,9 @@ const heroPhoto = `${import.meta.env.BASE_URL}${profile.photo.replace(/^\//, '')
 import members, { RARITY } from '../data/members.js'
 
 // Every training photo, from every week (defined once so the wall doesn't restart on re-render).
+// Placeholder SVGs (weeks without photos yet) are skipped; only real photos go on the wall.
 const wallItems = weeks.flatMap((w) =>
-  (w.images ?? []).map((img) => ({
+  (w.images ?? []).filter((img) => !img.src.endsWith('.svg')).map((img) => ({
     image: `${import.meta.env.BASE_URL}${img.src.replace(/^\//, '')}`,
     title: `Week ${w.week} · ${img.title}`,
   })),
@@ -104,10 +105,10 @@ export default function Home() {
         <div className="gallery-wall">
           <DriftWall
             items={wallItems}
-            columns={5}
+            columns={10}
             tileWidth={200}
             tileHeight={132}
-            gap={18}
+            gap={36}
             radius={14}
             tilt={16}
             turn={-14}

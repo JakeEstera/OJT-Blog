@@ -31,7 +31,7 @@ const wallItems = weeks.flatMap((w) =>
 export default function Home() {
   const photoStatus = usePhotoStatus()
   const totalHours = Math.min(weeks.reduce((sum, w) => sum + w.hours, 0), profile.targetHours) // capped at the 488-hour requirement
-  const totalDays = weeks.reduce((sum, w) => sum + (w.days ?? 0), 0)
+  const totalDays = profile.totalDays
 
   const stats = [
     { n: weeks.length, label: 'Weeks' },

@@ -143,7 +143,7 @@ const weeks = [
   },
   {
     week: 15,
-    dateRange: 'December 2 – 4, 2026',
+    dateRange: 'December 1 – 3, 2026',
     days: 3,
     hours: 24,
     learnings:

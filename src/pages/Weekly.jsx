@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import weeks from '../data/weeks.js'
 import Reveal from '../components/Reveal.jsx'
-import FlexCarousel from '../components/FlexCarousel.jsx'
+import SafeCarousel from '../components/SafeCarousel.jsx'
 
 export default function Weekly() {
   return (
@@ -19,7 +19,7 @@ export default function Weekly() {
             </header>
             {w.images?.length > 0 && (
               <div className="week-carousel">
-                <FlexCarousel
+                <SafeCarousel
                   items={w.images}
                   preset="liquid"
                   intro="rise"

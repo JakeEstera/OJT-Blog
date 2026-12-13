@@ -705,3 +705,7 @@ a:hover { color: #fff; }
 .work-tile:hover img, .work-tile:focus img { transform: scale(1.06); }
 .work-tile:hover small, .work-tile:focus small { max-height: 5em; opacity: 1; }
 @media (max-width: 900px) { .work-row { grid-template-columns: 1fr; gap: 1rem; padding: 1.1rem; } .work-tile small { max-height: 5em; opacity: 1; } .work-tile { flex-basis: 170px; height: 250px; } }
+
+/* Fallback for browsers without WebGL: plain scrolling photos */
+.photo-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--c3) transparent; }
+.photo-strip img { flex: 0 0 auto; height: 300px; width: auto; max-width: 80vw; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); scroll-snap-align: start; background: var(--surface); }

@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Facebook01Icon, GithubIcon, InstagramIcon, Mail01Icon, Wallet01Icon } from '@hugeicons/core-free-icons'
+import { Call02Icon, Facebook01Icon, GithubIcon, InstagramIcon, Mail01Icon, Wallet01Icon } from '@hugeicons/core-free-icons'
 import BellToggle from './BellToggle.jsx'
 
 const ICONS = {
   Email: Mail01Icon,
   Facebook: Facebook01Icon,
   Instagram: InstagramIcon,
+  'Contact Number': Call02Icon,
   GitHub: GithubIcon,
   GCash: Wallet01Icon,
 }
@@ -35,7 +36,7 @@ export default function ContactToggles({ links }) {
           onBackground="#8bbb92"
           size="md"
           radius={22}
-          className={l.label === 'GitHub' ? 'contact-github' : l.label === 'GCash' ? 'contact-gcash' : ''}
+          className={l.label === 'GitHub' ? 'contact-github' : l.label === 'Contact Number' ? 'contact-number' : ''}
         />
       ))}
     </div>

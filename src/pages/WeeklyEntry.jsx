@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import weeks from '../data/weeks.js'
 import Reveal from '../components/Reveal.jsx'
-import FlexCarousel from '../components/FlexCarousel.jsx'
+import CircularCarousel from '../components/CircularCarousel.jsx'
 import NotFound from './NotFound.jsx'
 
 export default function WeeklyEntry() {
@@ -10,56 +10,41 @@ export default function WeeklyEntry() {
   if (index === -1) return <NotFound />
 
   const entry = weeks[index]
-  const newer = weeks[index + 1]
-  const older = weeks[index - 1]
 
   return (
     <article>
       <Link to="/weekly" className="back">← All weekly reports</Link>
-      <span className="eyebrow"><i /> {entry.dateRange}</span>
+      <span className="eyebrow">{entry.dateRange}</span>
       <h1 className="page-title">Week {entry.week}</h1>
-      <div className="meta">
-        <span>{entry.hours} hours</span>
-        <span>{entry.tasks.length} tasks</span>
-      </div>
-      <p className="lead">{entry.summary}</p>
 
       {entry.images?.length > 0 && (
         <Reveal>
           <h2>Photos</h2>
-          <div className="week-carousel">
-            <FlexCarousel
+          <div className="week-carousel-clip">
+          <div className="week-carousel week-carousel--circular">
+            <CircularCarousel
               items={entry.images}
-              preset="liquid"
+              preset="cylinder"
               intro="rise"
-              cardHeight={0.7}
-              gap={12}
-              squeeze={0.2}
-              focusOnClick
-              captions
+              cardWidth={320}
+              aspectRatio={0.8}
+              gap={20}
+              speed={10}
+              fadeColor="#092328"
+              cornerRadius={16}
             />
+          </div>
           </div>
         </Reveal>
       )}
 
-      <Reveal>
-        <h2>Tasks</h2>
-        <ul className="task-list">
-          {entry.tasks.map((t, i) => (
-            <li key={t} style={{ '--i': i }}>{t}</li>
-          ))}
-        </ul>
-      </Reveal>
 
-      <Reveal>
+      <Reveal className="learned">
         <h2>What I learned</h2>
-        <blockquote className="quote">{entry.learnings}</blockquote>
+        <blockquote className="quote">
+          {entry.learnings.split('\n\n').map((para, i) => <p key={i}>{para}</p>)}
+        </blockquote>
       </Reveal>
-
-      <nav className="pager">
-        {older ? <Link to={`/weekly/${older.week}`}>← Week {older.week}</Link> : <span />}
-        {newer ? <Link to={`/weekly/${newer.week}`}>Week {newer.week} →</Link> : <span />}
-      </nav>
     </article>
   )
 }

@@ -1,18 +1,23 @@
-import { Link } from 'react-router-dom'
 import profile from '../data/profile.js'
 import weeks from '../data/weeks.js'
 import Reveal from '../components/Reveal.jsx'
 import CountUp from '../components/CountUp.jsx'
-import TiltCard from '../components/TiltCard.jsx'
 import ProgressRing from '../components/ProgressRing.jsx'
 import DriftWall from '../components/DriftWall.jsx'
 import TiltedCard, { TiltedCardLayer } from '../components/TiltedCard.jsx'
 import RefineFrame from '../components/RefineFrame.jsx'
 import usePhotoStatus, { PHOTO_LABELS, PHOTO_START, PHOTO_DURATION } from '../lib/usePhotoStatus.js'
 
+const initials = (name) => {
+  const parts = name.split(' ').filter(Boolean)
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase()
+}
+
 const heroPhoto = `${import.meta.env.BASE_URL}${profile.photo.replace(/^\//, '')}`
 
-import members, { RARITY } from '../data/members.js'
+import members from '../data/members.js'
+import work from '../data/work.js'
+import WorkRow from '../components/WorkRow.jsx'
 
 // Every training photo, from every week (defined once so the wall doesn't restart on re-render).
 // Placeholder SVGs (weeks without photos yet) are skipped; only real photos go on the wall.
@@ -25,8 +30,7 @@ const wallItems = weeks.flatMap((w) =>
 
 export default function Home() {
   const photoStatus = usePhotoStatus()
-  const latest = weeks[weeks.length - 1]
-  const totalHours = weeks.reduce((sum, w) => sum + w.hours, 0)
+  const totalHours = Math.min(weeks.reduce((sum, w) => sum + w.hours, 0), profile.targetHours) // capped at the 488-hour requirement
   const totalDays = weeks.reduce((sum, w) => sum + (w.days ?? 0), 0)
 
   const stats = [
@@ -100,7 +104,6 @@ export default function Home() {
         <p className="gallery-summary">
           A look back at {weeks.length} weeks of training at {profile.company}: {totalDays} days
           and {totalHours} hours of learning, working with the team and building real projects.
-          Hover over a picture to bring it forward.
         </p>
         <div className="gallery-wall">
           <DriftWall
@@ -125,6 +128,7 @@ export default function Home() {
       <Reveal className="building">
         <header className="building-head">
           <h2>{profile.company}</h2>
+          <p className="venue-branch">{profile.branch}</p>
           <p>OJT Venue</p>
         </header>
         <figure className="building-frame">
@@ -153,8 +157,7 @@ export default function Home() {
           {members.map((m) => (
             <TiltedCard
               key={m.name}
-              className={`member-card member-card--${m.rarity ?? 'common'}`}
-              style={{ '--rarity': (RARITY[m.rarity] ?? RARITY.common).color }}
+              className="member-card"
               altText="Mystery trainee card"
               captionText="Click to reveal"
               containerHeight="330px"
@@ -165,31 +168,28 @@ export default function Home() {
               rotateAmplitude={12}
               radius={18}
               glare={0.45}
-              glareColor={(RARITY[m.rarity] ?? RARITY.common).color}
+              glareColor="#8bbb92"
               shadow={0.6}
               floating
               backContent={
-                <div
-                  className={`member-reveal member-reveal--${m.rarity ?? 'common'}`}
-                  style={{ '--rarity': (RARITY[m.rarity] ?? RARITY.common).color }}
-                >
+                <div className="member-reveal">
                   <span className="member-shine" aria-hidden="true" />
-                  {(m.rarity ?? 'common') !== 'common' &&
-                    [0, 1, 2, 3, 4].map((i) => (
-                      <i key={i} className="member-sparkle" style={{ '--i': i }} aria-hidden="true" />
-                    ))}
-                  <span className={`member-rarity member-rarity--${m.rarity ?? 'common'}`}>
-                    {(RARITY[m.rarity] ?? RARITY.common).label}
-                  </span>
-                  <img
-                    src={`${import.meta.env.BASE_URL}${m.photo.replace(/^\//, '')}`}
-                    alt={m.name}
-                    draggable={false}
-                    style={m.photoPosition ? { objectPosition: m.photoPosition } : undefined}
-                  />
+                  <div className="member-reveal__avatar">
+                    {m.photo ? (
+                      <img
+                        src={`${import.meta.env.BASE_URL}${m.photo.replace(/^\//, '')}`}
+                        alt={m.name}
+                        draggable={false}
+                        style={m.photoPosition ? { objectPosition: m.photoPosition } : undefined}
+                      />
+                    ) : (
+                      <b aria-hidden="true">{initials(m.name)}</b>
+                    )}
+                  </div>
                   <div className="member-reveal__info">
                     <strong>{m.name}</strong>
-                    <span>{m.role} · {m.company}</span>
+                    <span>{m.role}</span>
+                    <small>{profile.company} · {profile.branch}</small>
                   </div>
                 </div>
               }
@@ -205,28 +205,17 @@ export default function Home() {
         </div>
       </Reveal>
 
-
-      {latest && (
-        <Reveal>
-          <div className="section-head">
-            <h2>Latest update</h2>
-            <Link to="/weekly">All reports →</Link>
-          </div>
-          <TiltCard>
-            <article className="card">
-              <div className="card-top">
-                <span className="tag">Week {latest.week}</span>
-                <span className="muted">{latest.dateRange}</span>
-              </div>
-              <h3>{latest.summary}</h3>
-              <ul className="mini-list">
-                {latest.tasks.map((t) => <li key={t}>{t}</li>)}
-              </ul>
-              <Link to={`/weekly/${latest.week}`}>Read full report →</Link>
-            </article>
-          </TiltCard>
-        </Reveal>
-      )}
+      <Reveal className="ojt-section">
+        <div className="section-head">
+          <h2>Hands-on highlights</h2>
+        </div>
+        <p className="gallery-summary">A few moments from the field, grouped by the kind of work.</p>
+        <div className="work-list">
+          {work.map((g, i) => (
+            <WorkRow key={g.title} index={i} group={g} />
+          ))}
+        </div>
+      </Reveal>
     </>
   )
 }

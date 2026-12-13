@@ -11,42 +11,29 @@ const shared = {
   totalHours: profile.targetHours,
 }
 
-// Card rarity shown on the back of each trainee card: 'common' | 'rare' | 'legendary'.
-export const RARITY = {
-  common: { label: 'Common', color: '#8bbb92' },
-  rare: { label: 'Rare', color: '#5cc8ff' },
-  legendary: { label: 'Legendary', color: '#ffc94a' },
-}
 
 const members = [
   {
-    name: 'Ralph',
-    photo: '/images/member-ralph-2.jpg',
-    photoPosition: '50% 58%', // which part of the picture the card shows (x% y%)
-    rarity: 'rare',
+    name: 'Ralph Adrian B. Marabillo',
+    photo: '/images/member-marabillo.jpg',
     school: 'School / University',
     course: 'Course',
   },
   {
-    name: 'John Mark',
-    photo: '/images/member-john-mark.jpg',
-    photoPosition: '50% 22%',
-    rarity: 'common',
+    name: 'John Mark E. Farenas',
+    photo: '/images/member-farenas.jpg',
     school: 'School / University',
     course: 'Course',
   },
   {
-    name: 'Tru',
-    photo: '/images/member-tru.jpg',
-    photoPosition: '50% 30%',
-    rarity: 'common',
+    name: 'Jethruel M. Aguilar',
+    photo: '/images/member-aguilar.jpg',
     school: 'School / University',
     course: 'Course',
   },
   {
-    name: 'Ronnie',
+    name: 'Ronnie F. Formento',
     photo: '/images/member-ronnie.jpg',
-    rarity: 'legendary',
     school: 'School / University',
     course: 'Course',
   },

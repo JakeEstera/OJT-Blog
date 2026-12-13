@@ -33,11 +33,6 @@ export default function Weekly() {
               </div>
             )}
             <div className="week-info">
-              <p className="week-summary">{w.summary}</p>
-              <div className="meta">
-                <span>{w.hours} hrs</span>
-                <span>{w.tasks.length} tasks</span>
-              </div>
               <Link to={`/weekly/${w.week}`}>Read full report →</Link>
             </div>
           </Reveal>
